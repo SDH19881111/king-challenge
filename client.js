@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 const roomId = new URLSearchParams(window.location.search).get("room") || "class-3-2";
 const firebaseConfig = {
   apiKey: "AIzaSyBzKPMuRx87I-TvUZugsNSkPPVSu0Yks6g",
@@ -310,6 +311,7 @@ function showWaitingOverlay(){
 async function setupFirebase(){
   if(!firebaseConfig.apiKey || !firebaseConfig.databaseURL) return false;
   const app = initializeApp(firebaseConfig);
+  try { await signInAnonymously(getAuth(app)); } catch(e){ console.warn("익명 로그인 실패(규칙이 열려있으면 계속 동작):", e); }
   const database = getDatabase(app);
   databaseApi = { set };
   databaseRef = ref(database, "rooms/" + roomId);
