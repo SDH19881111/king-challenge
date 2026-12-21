@@ -66,11 +66,18 @@
               <strong>입력 방법</strong>
               <p>게임 종목은 한 줄에 하나씩 적어 주세요. 빈 줄은 자동으로 제외됩니다.</p>
               <p>예: 첫째 줄 가위바위보, 둘째 줄 수학 퀴즈, 셋째 줄 낱말 맞히기</p>
-              <p>만점은 종목 수 × 2점으로 계산됩니다. 종목이 5개라면 만점은 10점입니다.</p>
+              <p>일반 대결에서 이기면 1점, 지면 0점입니다. 만점에 도달하면 왕(자리가 꽉 찼으면 도전자)이 됩니다.</p>
+              <p>재대결 제한: 숫자만큼 다른 친구와 대결해야 같은 친구와 다시 만날 수 있습니다. 0이면 제한이 없습니다.</p>
+              <p>결전(왕↔도전자)에서 진 사람은 만점에서 정한 점수만큼 깎이고 일반 학생으로 돌아갑니다. 이긴 사람은 왕이 됩니다.</p>
             </div>
-            <div class="setting-row">
+            <div class="setting-row three">
+              <label class="field compact-field"><span>만점(왕이 되는 점수)</span><input id="perfectScoreInput" type="number" min="1" max="99" value="3" /></label>
               <label class="field compact-field"><span>왕의 자리 수</span><input id="kingLimitInput" type="number" min="1" max="20" value="3" /></label>
-              <div class="setting-summary"><span>자동 만점</span><strong id="perfectScoreLabel">0점</strong></div>
+              <label class="field compact-field"><span>재대결 제한(명)</span><input id="rematchGapInput" type="number" min="0" max="30" value="1" /></label>
+            </div>
+            <div class="setting-row three">
+              <label class="field compact-field"><span>결전에서 왕이 지면 깎이는 점수</span><input id="kingLossPenaltyInput" type="number" min="1" max="99" value="1" /></label>
+              <label class="field compact-field"><span>결전에서 도전자가 지면 깎이는 점수</span><input id="challengerLossPenaltyInput" type="number" min="1" max="99" value="1" /></label>
             </div>
             <div class="button-row">
               <button id="saveSettingsButton" class="primary-button" type="button">설정 저장</button>

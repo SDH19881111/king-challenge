@@ -109,3 +109,5 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .spinner { width: 40px; height: 40px; border: 4px solid var(--line); border-top-color: var(--aqua); border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .loading-overlay p { font-weight: 900; color: var(--ink); font-size: 18px; }
+.player-btn.blocked { opacity: 0.45; background: #f2f4f8; border-style: dashed; }
+.blocked-note { font-size: 12px; font-weight: 800; color: #667085; }
